@@ -1,0 +1,15 @@
+---
+
+-  hosts: all
+   become: true
+   tasks:
+     - name: Install fail2ban
+       package:
+         name: fail2ban
+         state: present
+       when: ansible_distribution=='Ubuntu'
+       sudo: yes
+     - name: copy fail2ban local config
+       file: src=jail.local dest=/etc/fail2ban/jail.local owner=root
+       group=root mode=0644
+       sudo: yes

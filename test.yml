@@ -1,0 +1,9 @@
+---
+
+- name: Test connectivity
+  hosts: all
+  become: yes
+
+  tasks:
+    - name: Ping all nodes
+      ansible.builtin.ping:
